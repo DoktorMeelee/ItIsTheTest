@@ -56,8 +56,13 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      # The runner already ships an Android SDK; install no extra packages
+      # (the default tries to fetch a 'tools' package that no longer exists).
+      # Gradle downloads the rest it needs; this step just accepts the licenses.
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
       - name: Build Plugins
         run: |
